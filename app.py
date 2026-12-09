@@ -22,7 +22,7 @@ from langchain.callbacks.base import BaseCallbackHandler
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder, PromptTemplate
 from langchain.chains import create_history_aware_retriever
 from langgraph.graph import StateGraph
-from langchain_community.document_loaders import NotebookLoader
+from notebook_upload import load_uploaded_notebook
 
 
 # Streamlit token streaming callback
@@ -146,12 +146,7 @@ st.title("Jupyter Notebook → Blog Generator")
 
 uploaded_notebook = st.file_uploader("Upload a Jupyter Notebook", type=["ipynb"])
 if uploaded_notebook:
-    with open("uploaded_notebook.ipynb", "wb") as f:
-        f.write(uploaded_notebook.getvalue())
-
-    notebook_loader = NotebookLoader("uploaded_notebook.ipynb", include_outputs=True, max_output_length=20, remove_newline=True)
-    notebook_docs = notebook_loader.load()
-    notebook_text = notebook_docs[0].page_content
+    notebook_text = load_uploaded_notebook(uploaded_notebook)
 
     example_head = """<head>
       <meta charset="UTF-8" />

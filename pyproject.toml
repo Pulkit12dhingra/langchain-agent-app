@@ -1,0 +1,9 @@
+[project]
+name = "langchain-agent-app"
+version = "0.1.0"
+description = "Streamlit LangChain notebook-to-blog application"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
